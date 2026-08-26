@@ -1,0 +1,860 @@
+/* =====================================================
+   GLOBAL
+===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Poppins", sans-serif;
+    color: #26372e;
+    background: #fff;
+}
+
+a {
+    text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+    font-family: inherit;
+}
+
+.container {
+    width: min(1200px, 90%);
+    margin: auto;
+}
+
+
+/* =====================================================
+   NAVBAR
+===================================================== */
+
+.navbar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 25px 0;
+    transition: .3s ease;
+}
+
+.navbar.scrolled {
+    position: fixed;
+    background: #123c2a;
+    padding: 15px 0;
+    box-shadow: 0 5px 25px rgba(0,0,0,.15);
+}
+
+.nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    height: 60px;
+}
+
+.logo img {
+    width: 150px;
+    height: auto;
+    max-height: 55px;
+    object-fit: contain;
+    display: block;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 38px;
+}
+
+.nav-links a {
+    color: #fff;
+    font-size: 13px;
+    transition: .3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #bde3cc;
+}
+
+.nav-book {
+    background: #2f8055;
+    color: #fff;
+    padding: 13px 22px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: .3s;
+}
+
+.nav-book:hover {
+    background: #fff;
+    color: #123c2a;
+}
+
+.menu-btn {
+    display: none;
+    border: none;
+    background: transparent;
+    color: #fff;
+    font-size: 23px;
+    cursor: pointer;
+}
+
+
+/* =====================================================
+   HERO
+===================================================== */
+
+.page-hero {
+    min-height: 540px;
+
+    background:
+        linear-gradient(
+            rgba(8,40,27,.84),
+            rgba(8,40,27,.62)
+        ),
+        url("../images/a.webp")
+        center/cover;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    color: #fff;
+}
+
+.hero-content {
+    padding-top: 70px;
+}
+
+.hero-label {
+    font-size: 11px;
+    letter-spacing: 4px;
+    font-weight: 600;
+    color: #bde3cc;
+    margin-bottom: 18px;
+}
+
+.page-hero h1 {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(50px, 7vw, 78px);
+    line-height: 1.1;
+    margin-bottom: 20px;
+}
+
+.page-hero p {
+    max-width: 650px;
+    margin: auto;
+    color: #dce9e2;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.breadcrumb {
+    margin-top: 25px;
+    color: #c8d8d0;
+    font-size: 11px;
+}
+
+.breadcrumb a {
+    color: #fff;
+}
+
+.breadcrumb span {
+    margin: 0 10px;
+}
+
+
+/* =====================================================
+   CONTACT INTRO
+===================================================== */
+
+.contact-section {
+    padding: 100px 0;
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 60px;
+}
+
+.section-label {
+    display: block;
+    color: #2f8055;
+    font-size: 10px;
+    letter-spacing: 3px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.section-heading h2 {
+    font-family: "Playfair Display", serif;
+    color: #123c2a;
+    font-size: clamp(38px, 5vw, 56px);
+    line-height: 1.15;
+    margin-bottom: 18px;
+}
+
+.section-heading h2 span {
+    color: #2f8055;
+}
+
+.section-heading p {
+    color: #718078;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+
+/* =====================================================
+   CONTACT GRID
+===================================================== */
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 70px;
+    align-items: start;
+}
+
+
+/* =====================================================
+   CONTACT INFORMATION
+===================================================== */
+
+.contact-info h3 {
+    font-family: "Playfair Display", serif;
+    color: #123c2a;
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.contact-info > p {
+    color: #718078;
+    font-size: 13px;
+    line-height: 1.9;
+    margin-bottom: 35px;
+}
+
+.info-list {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+}
+
+.info-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+
+    background: #edf6f0;
+    color: #2f8055;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 16px;
+}
+
+.info-text small {
+    display: block;
+    color: #819088;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+}
+
+.info-text a,
+.info-text strong {
+    color: #26372e;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.info-text a:hover {
+    color: #2f8055;
+}
+
+
+/* =====================================================
+   OPENING HOURS
+===================================================== */
+
+.opening-hours {
+    margin-top: 40px;
+    padding: 25px;
+    background: #f5f8f5;
+    border-left: 3px solid #2f8055;
+}
+
+.opening-hours h4 {
+    font-family: "Playfair Display", serif;
+    color: #123c2a;
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.hour-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    padding: 9px 0;
+    border-bottom: 1px solid #dce6df;
+    color: #66756d;
+    font-size: 11px;
+}
+
+.hour-row:last-child {
+    border-bottom: none;
+}
+
+.hour-row span:last-child {
+    color: #2f8055;
+    font-weight: 600;
+}
+
+
+/* =====================================================
+   CONTACT SOCIAL MEDIA
+===================================================== */
+
+.contact-socials {
+    margin-top: 30px;
+}
+
+.contact-socials p {
+    color: #718078;
+    font-size: 11px;
+    margin-bottom: 12px;
+}
+
+.social-links {
+    display: flex;
+    gap: 9px;
+}
+
+.social-links a {
+    width: 38px;
+    height: 38px;
+
+    border: 1px solid #dbe6df;
+
+    color: #123c2a;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 12px;
+
+    transition: .3s;
+}
+
+.social-links a:hover {
+    background: #123c2a;
+    color: #fff;
+    border-color: #123c2a;
+}
+
+
+/* =====================================================
+   CONTACT FORM
+===================================================== */
+
+.contact-form-wrapper {
+    background: #f6f9f6;
+    padding: 45px;
+}
+
+.contact-form-wrapper h3 {
+    font-family: "Playfair Display", serif;
+    color: #123c2a;
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.contact-form-wrapper > p {
+    color: #7b8981;
+    font-size: 12px;
+    margin-bottom: 30px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    color: #3d5046;
+    font-size: 10px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    letter-spacing: .5px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    border: 1px solid #d9e3dc;
+    background: #fff;
+    padding: 14px 15px;
+    color: #26372e;
+    font-size: 12px;
+    outline: none;
+    transition: .3s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #2f8055;
+    box-shadow: 0 0 0 3px rgba(47,128,85,.08);
+}
+
+.form-group textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+.submit-btn {
+    border: none;
+    background: #123c2a;
+    color: #fff;
+
+    padding: 16px 28px;
+
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+
+    cursor: pointer;
+
+    transition: .3s;
+}
+
+.submit-btn:hover {
+    background: #2f8055;
+    transform: translateY(-2px);
+}
+
+
+/* =====================================================
+   LOCATION
+===================================================== */
+
+.location-section {
+    background: #f5f8f5;
+    padding: 100px 0;
+}
+
+.location-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.location-content h2 {
+    font-family: "Playfair Display", serif;
+    color: #123c2a;
+    font-size: 45px;
+    line-height: 1.15;
+    margin-bottom: 20px;
+}
+
+.location-content h2 span {
+    color: #2f8055;
+}
+
+.location-content p {
+    color: #718078;
+    font-size: 13px;
+    line-height: 1.9;
+    margin-bottom: 25px;
+}
+
+.direction-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    background: #2f8055;
+    color: #fff;
+
+    padding: 14px 24px;
+
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+
+    transition: .3s;
+}
+
+.direction-btn:hover {
+    background: #123c2a;
+}
+
+.map-box {
+    height: 420px;
+    background: #dfe9e2;
+    overflow: hidden;
+    position: relative;
+}
+
+.map-box iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+
+/* =====================================================
+   CTA
+===================================================== */
+
+.contact-cta {
+    min-height: 430px;
+
+    background:
+        linear-gradient(
+            rgba(8,40,27,.85),
+            rgba(8,40,27,.75)
+        ),
+        url("../images/sauna.jpg")
+        center/cover;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    color: #fff;
+}
+
+.cta-content {
+    max-width: 700px;
+    padding: 60px 20px;
+}
+
+.cta-content .section-label {
+    color: #bde3cc;
+}
+
+.cta-content h2 {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(38px, 5vw, 58px);
+    margin-bottom: 18px;
+}
+
+.cta-content p {
+    color: #d5e2da;
+    font-size: 13px;
+    line-height: 1.9;
+    margin-bottom: 30px;
+}
+
+.cta-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 15px 25px;
+
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.cta-btn.primary {
+    background: #fff;
+    color: #123c2a;
+}
+
+.cta-btn.secondary {
+    border: 1px solid rgba(255,255,255,.5);
+    color: #fff;
+}
+
+.cta-btn:hover {
+    background: #2f8055;
+    border-color: #2f8055;
+    color: #fff;
+}
+
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+footer {
+    background: #0c2c1e;
+    color: #fff;
+    padding-top: 70px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+    gap: 50px;
+    padding-bottom: 50px;
+}
+
+.footer-brand p {
+    color: #aebfb5;
+    font-size: 12px;
+    line-height: 1.8;
+    max-width: 300px;
+    margin: 20px 0;
+}
+
+
+/* FOOTER SOCIAL ICONS */
+
+.socials {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.socials a {
+    width: 38px;
+    height: 38px;
+
+    border: 1px solid #31523f;
+
+    color: #fff;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 12px;
+
+    transition: .3s;
+}
+
+.socials a:hover {
+    background: #2f8055;
+    border-color: #2f8055;
+    color: #fff;
+}
+
+.footer-title {
+    font-family: "Playfair Display", serif;
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.footer-links a {
+    color: #aebfb5;
+    font-size: 12px;
+    transition: .3s;
+}
+
+.footer-links a:hover {
+    color: #bde3cc;
+}
+
+.footer-contact p {
+    color: #aebfb5;
+    font-size: 12px;
+    margin-bottom: 13px;
+    display: flex;
+    gap: 10px;
+}
+
+.footer-contact i {
+    color: #bde3cc;
+}
+
+.footer-bottom {
+    border-top: 1px solid #254334;
+    padding: 20px 0;
+    text-align: center;
+    color: #82958a;
+    font-size: 10px;
+}
+
+
+/* =====================================================
+   WHATSAPP
+===================================================== */
+
+.whatsapp {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+
+    width: 55px;
+    height: 55px;
+
+    border-radius: 50%;
+
+    background: #25D366;
+    color: #fff;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 25px;
+
+    z-index: 9998;
+
+    box-shadow: 0 8px 25px rgba(0,0,0,.2);
+}
+
+.whatsapp:hover {
+    transform: scale(1.08);
+}
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media(max-width: 1000px) {
+
+    .nav-links {
+        gap: 20px;
+    }
+
+    .contact-grid,
+    .location-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+}
+
+
+@media(max-width: 700px) {
+
+    .nav-links,
+    .nav-book {
+        display: none;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .nav-links.mobile-open {
+
+        position: absolute;
+
+        display: flex;
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 20px;
+
+        top: 80px;
+        left: 5%;
+
+        width: 90%;
+
+        background: #123c2a;
+
+        padding: 25px;
+    }
+
+    .page-hero {
+        min-height: 500px;
+    }
+
+    .contact-section,
+    .location-section {
+        padding: 70px 0;
+    }
+
+    .contact-form-wrapper {
+        padding: 25px 20px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .location-content h2 {
+        font-size: 38px;
+    }
+
+    .map-box {
+        height: 330px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .socials {
+        margin-top: 10px;
+    }
+
+}
